@@ -1,0 +1,28 @@
+main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 2rem;
+  gap: 2rem;
+}
+
+@media (max-height: 800px) {
+  main {
+    position: unset;
+  }
+}
+
+body {
+  background: #f8fafc !important;
+
+  @media (prefers-color-scheme: dark) {
+    background: #1e1e1e !important;
+  }
+}

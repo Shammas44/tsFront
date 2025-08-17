@@ -1,0 +1,14 @@
+p-menubar {
+  ::ng-deep {
+    > div {
+      padding: unset;
+      border: none;
+    }
+
+    p-chip {
+      border-radius: var(--p-button-border-radius);
+      font-size: 1rem;
+      border: 1px solid #e2e8f0;
+    }
+  }
+}

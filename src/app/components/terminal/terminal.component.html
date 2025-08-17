@@ -1,0 +1,22 @@
+<div class="terminal-container">
+  <div class="terminal-header">
+    <span class="terminal-title">Console Output</span>
+    <button class="clear-button" (click)="clearTerminal()">Clear</button>
+  </div>
+  <div class="terminal-footer">
+    <p-iconfield>
+      <p-inputicon class="pi pi-dollar" />
+      <input [(ngModel)]="command" (keypress)="onEnter($event)" type="text" pInputText
+        placeholder="[command] [argument ...]" />
+    </p-iconfield>
+  </div>
+  <div #terminalOutput class="terminal-output">
+    <ng-container *ngFor="let msg of messages ; trackBy: trackByIndex">
+      <pre *ngIf="!msg.details" [class]="msg.type + ' terminal-line relative'" [innerHTML]="msg.header"></pre>
+      <details close *ngIf="msg.details" [class]="msg.type">
+        <summary [innerHtml]="msg.header"></summary>
+        <pre class="terminal-line details" [innerHTML]="msg.details"></pre>
+      </details>
+    </ng-container>
+  </div>
+</div>

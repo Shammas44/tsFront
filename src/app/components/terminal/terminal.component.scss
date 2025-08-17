@@ -1,0 +1,137 @@
+.error {
+  color: red;
+}
+.warning {
+  color: yellow;
+}
+.debug {
+  color: orange;
+}
+
+.terminal-container {
+  color: #00ff00;
+  font-size: 0.9em;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  box-shadow: 0 4px 15px rgba(0, 255, 0, 0.2);
+  background-color: #272727;
+  padding: 10px;
+  border-radius: 5px;
+  line-height: 1;
+  font-family: monospace;
+  white-space: pre-wrap;
+  margin: 0;
+  height: 100%;
+  position: relative;
+  justify-content: space-between;
+}
+
+.terminal-header {
+  background-color: #333;
+  color: #eee;
+  padding: 8px 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #00ff00;
+  height: 45px;
+}
+
+.terminal-title {
+  font-weight: bold;
+  font-size: 1.1em;
+}
+
+.clear-button {
+  background-color: #555;
+  color: #eee;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 0.8em;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.clear-button:hover {
+  background-color: #00ff00;
+  color: #1a1a1a;
+}
+
+.terminal-output {
+  overflow-y: auto; /* Enables vertical scrolling */
+  padding: 10px 15px;
+  scrollbar-width: thin; /* Firefox */
+  scrollbar-color: #00ff00 #333; /* Firefox */
+  position: absolute;
+  top: 55px;
+  right: 5px;
+  left: 5px;
+  bottom: 55px;
+}
+
+/* Webkit (Chrome, Safari) scrollbar styling */
+.terminal-output::-webkit-scrollbar {
+  width: 8px;
+}
+
+.terminal-output::-webkit-scrollbar-track {
+  background: #333;
+  border-radius: 4px;
+}
+
+.terminal-output::-webkit-scrollbar-thumb {
+  background-color: #00ff00;
+  border-radius: 4px;
+  border: 2px solid #333;
+}
+
+.terminal-line {
+  white-space: pre-wrap; /* Preserves whitespace and wraps lines */
+  word-break: break-all; /* Breaks long words */
+  line-height: 1.4;
+}
+
+.terminal-line.relative {
+  left: 14px;
+  width: calc(100% - 14px);
+}
+
+.details {
+  position: relative;
+  left: 102px;
+  width: calc(100% - 14px);
+}
+
+.terminal-footer {
+  width: 100%;
+  height: 45px;
+  background-color: #333;
+  padding: 8px 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #00ff00;
+
+  p-inputicon::ng-deep {
+    color: #eee !important;
+    font-weight: bold;
+    font-size: 1.1em;
+  }
+
+  p-iconfield::ng-deep {
+    width: 100%;
+    input {
+      width: 100%;
+      color: #eee !important;
+      font-weight: bold;
+      background: #333;
+      font-weight: bold;
+      font-size: 1.1em;
+      border: none;
+      outline: none;
+    }
+  }
+}

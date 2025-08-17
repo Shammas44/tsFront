@@ -1,0 +1,12 @@
+.card {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 1rem;
+}
+
+pre {
+  background-color: #272727;
+  padding: 10px;
+  border-radius: 5px;
+  color: #f0f0f0;
+}

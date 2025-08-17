@@ -1,0 +1,31 @@
+<div class="wrapper">
+  <div class="card m-4">
+    <div class="title shadow-2">
+      <h2> Erreur {{error}}</h2>
+    </div>
+
+    <div class="flex flex-column gap-3">
+      <h3 class="text-center mt-2">Quelque chose s'est mal passé</h3>
+      <img [src]="img" alt="error illustration" width="100%">
+
+      <div class="flex justify-content-center flex-column gap-3 align-content-center">
+
+        <p-messages [value]="messages" [enableService]="false" [closable]="false" />
+        <p-button class="mx-auto" (click)="onClick()">Retourner à l'accueil</p-button>
+      </div>
+    </div>
+
+
+  </div>
+</div>
+
+<div class="background background--gradient"></div>
+<div class="background background--texture">
+  <svg width='100%' height='100%'>
+    <filter id='noiseFilter'>
+      <feTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch' />
+    </filter>
+
+    <rect width='100%' height='100%' filter='url(#noiseFilter)' />
+  </svg>
+</div>

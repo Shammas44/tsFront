@@ -1,0 +1,28 @@
+<p-menubar [model]="buttons()">
+  <div class="flex items-center gap-2">
+    <p-chip class="version">version {{version}}</p-chip>
+  </div>
+
+  <ng-template>
+    <p-breadcrumb class="max-w-full" [model]="nav()">
+      <ng-template #item let-item>
+        <ng-container *ngIf="item.routerLink">
+          <a [routerLink]="item.routerLink" class="p-breadcrumb-item-link" [queryParams]="item.queryParams"
+            routerLinkActive="active-menuitem-routerlink">
+            <span [ngClass]="[item.icon ? item.icon : '', 'text-color']"></span>
+            <span class="text-primary font-semibold">{{ item.label }}</span>
+          </a>
+        </ng-container>
+      </ng-template>
+    </p-breadcrumb>
+  </ng-template>
+
+  <ng-template #end>
+    <div class="flex items-center align-items-center gap-2">
+      <!-- VERSION -->
+      <p-chip class="version">version {{version}}</p-chip>
+      <!-- LOGOUT -->
+      <p-button [label]="username + adminType" icon="pi pi-sign-out" aria-label="LogOut" (click)="logOut()" />
+    </div>
+  </ng-template>
+</p-menubar>

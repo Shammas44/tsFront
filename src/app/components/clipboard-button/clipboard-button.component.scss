@@ -1,0 +1,11 @@
+p-button {
+  ::ng-deep {
+    .button span {
+      font-family: monospace !important;
+    }
+
+    button:hover {
+      cursor: copy;
+    }
+  }
+}

@@ -1,0 +1,48 @@
+<div class="wrapper">
+  <div class="card m-4">
+    <div class="title shadow-2">
+      <h2>Login</h2>
+    </div>
+
+    <form class="flex gap-3 flex-column justify-content-center" [formGroup]="form" (ngSubmit)="onSubmit()">
+      <h3 class="text-center mb-0 mt-4 font-semibold">Portail TS Monitoring</h3>
+      <p class="text-center"><i>Version {{version}}</i></p>
+      <p class="text-center">Veuillez utiliser vos identifiants Orif pour vous connecter</p>
+
+      <p-inputgroup>
+        <p-inputgroup-addon>
+          <i class="pi pi-user"></i>
+        </p-inputgroup-addon>
+        <input autocomplete [formControl]="form.controls.id" pInputText placeholder="Identifiant" class="w-full" />
+      </p-inputgroup>
+
+      <p-inputgroup>
+        <p-inputgroup-addon>
+          <i class="pi pi-lock"></i>
+        </p-inputgroup-addon>
+        <p-password class="w-full" [formControl]="form.controls.password" #passwordRef [feedback]="false"
+          styleClass="w-full" placeholder="Mot de passe"></p-password>
+      </p-inputgroup>
+
+      <button [disabled]="!form.valid" pButton pRipple label="Connexion" class="p-button-primary w-full"></button>
+
+
+      <ng-container *ngIf="message">
+        <p-message [severity]="message.severity" [closable]="message.closable">{{message.value}}</p-message>
+      </ng-container>
+    </form>
+
+
+  </div>
+</div>
+
+<div class="background background--gradient"></div>
+<div class="background background--texture">
+  <svg width='100%' height='100%'>
+    <filter id='noiseFilter'>
+      <feTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch' />
+    </filter>
+
+    <rect width='100%' height='100%' filter='url(#noiseFilter)' />
+  </svg>
+</div>
